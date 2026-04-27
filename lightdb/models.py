@@ -34,12 +34,7 @@ class ModelMeta(type):
             fields_map: Dict[str, Any] = {}
 
             def add_field(field_name: str, field_type: Type, field_default: Any = None) -> None:
-                field = Field(name=field_name, annotation=field_type)
-                if field_default is not None:
-                    field.default = field_default
-
-                attrs[field_name] = field
-                fields_map[field_name] = field
+                pass
 
             if "_id" not in annotations:
                 annotations["_id"] = str
@@ -114,12 +109,7 @@ class Model(metaclass=ModelMeta):
         Returns:
             ``Model``: The newly created instance of the model
         """
-        if not kwargs:
-            raise NoArgsProvidedError("No `kwargs` were provided")
-
-        instance = cls(**kwargs)
-        instance.save()
-        return instance
+        pass
 
     @classmethod
     def get(cls: Type[MODEL], *args, **kwargs) -> Optional[MODEL]:
@@ -131,36 +121,15 @@ class Model(metaclass=ModelMeta):
         Returns:
             ``Optional[Model]``: The matching instance of the model, or None if no matching instance is found
         """
-        if not (args or kwargs):
-            raise NoArgsProvidedError("No `args` or `kwargs` were provided")
-
-        results = cls.filter(*args, **kwargs)
-        if not results:
-            return None
-
-        if len(results) > 1:
-            raise ValueError(f"Multiple instances of `{cls.__name__}` model found by the specified filters")
-
-        return results[0]
+        pass
 
     def save(self) -> None:
         """Saves the current state of the model instance to the database"""
-        existing_instance = self.get(_id=self._fields_map["_id"].value)
-        if existing_instance:
-            existing_instance.delete()
-
-        new_data = {name: field.value for name, field in self._fields_map.items()}
-        self.__db__.setdefault(self.__table__, []).append(new_data)
-        self.__db__.save()
+        pass
 
     def delete(self) -> None:
         """Deletes the current instance of the model from the database"""
-        rows = self.__db__.get(self.__table__, [])
-
-        for item in rows:
-            if item["_id"] == self._fields_map["_id"].value:
-                rows.remove(item)
-                self.__db__.save()
+        pass
 
     @classmethod
     def filter(cls: Type[MODEL], *args, **kwargs) -> List[MODEL]:
@@ -172,12 +141,7 @@ class Model(metaclass=ModelMeta):
         Returns:
             A list of instances of the model that provided filter criteria
         """
-        if not (args or kwargs):
-            raise NoArgsProvidedError("No `args` or `kwargs` were provided")
-
-        query = Query(cls)
-        query.where(*args, **kwargs)
-        return query.execute()
+        pass
 
     @classmethod
     def all(cls: Type[MODEL], use_db: LightDB = None) -> List[MODEL]:
@@ -186,7 +150,4 @@ class Model(metaclass=ModelMeta):
         Returns:
             ``List[Model]``: A list of all instances of the model
         """
-        results = []
-        for row in (use_db or cls.__db__).get(cls.__table__, []):
-            results.append(cls(**row))
-        return results
+        pass

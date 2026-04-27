@@ -47,43 +47,7 @@ class Field:
         Params:
             value (``Any``, optional): The value to validate. Defaults to None
         """
-        if not self.annotation:
-            return
-
-        value = value if value is not None else self.value
-        expected_type = self.annotation
-        origin = get_origin(expected_type)
-        args = get_args(expected_type)
-
-        if origin is None:
-            if not isinstance(value, expected_type):
-                raise ValidationError(f"Expected value of type `{expected_type.__name__}` for field `{self.name}`, got `{type(value).__name__}`")
-
-        elif origin in [list, List]:
-            if not isinstance(value, list):
-                raise ValidationError(f"Expected value of type `list` for field `{self.name}`, got `{type(value).__name__}`")
-
-            item_type = args[0] if args else Any
-
-            for item in value:
-                if not isinstance(item, item_type):
-                    raise ValidationError(f"Expected element of type `{item_type.__name__}` in list for field `{self.name}`, got `{type(item).__name__}`")
-
-        elif origin in [dict, Dict]:
-            if not isinstance(value, dict):
-                raise ValidationError(f"Expected value of type `dict` for field `{self.name}`, got `{type(value).__name__}`")
-
-            key_type = args[0] if args else Any
-            value_type = args[1] if len(args) > 1 else Any
-
-            for k, v in value.items():
-                if not isinstance(k, key_type):
-                    raise ValidationError(f"Expected key of type `{key_type.__name__}` in dict for field `{self.name}`, got `{type(k).__name__}`")
-                if not isinstance(v, value_type):
-                    raise ValidationError(f"Expected value of type `{value_type.__name__}` in dict for field `{self.name}`, got `{type(v).__name__}`")
-
-        else:
-            raise ValidationError(f"Unsupported type annotation `{expected_type}` for field `{self.name}`")
+        pass
 
     def __get__(self, instance: "Model", owner: "ModelMeta") -> Any:
         if instance is None:

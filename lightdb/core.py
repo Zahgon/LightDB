@@ -41,9 +41,7 @@ class LightDB(dict):
         Returns:
             ``LightDB``: An initialized instance of the LightDB
         """
-        if cls._current_db is None:
-            raise ValueError("No current database has been set")
-        return cls._current_db
+        pass
 
     def __str__(self) -> str:
         return self.__repr__()
@@ -57,16 +55,11 @@ class LightDB(dict):
         Returns:
             A dictionary containing the loaded key-value pairs
         """
-        if not self.location.exists():
-            return {}
-
-        with self.location.open("r", encoding="utf-8") as file:
-            return json.load(file)
+        pass
 
     def save(self) -> None:
         """Save the current state of the database to a JSON file"""
-        with self.location.open("w", encoding="utf-8") as file:
-            json.dump(self, file, ensure_ascii=False, indent=4)
+        pass
 
     def set(self, key: str, value: Any) -> None:
         """Set a key-value pair in the database
@@ -76,7 +69,7 @@ class LightDB(dict):
 
             value (``Any``): The value to associate with the key
         """
-        self[key] = value
+        pass
 
     @overload
     def get(self, key: str) -> Union[_VT, _T]:
@@ -97,7 +90,7 @@ class LightDB(dict):
         Returns:
             ``_VT`` | ``_T``: The value associated with the key, or the default value if the key doesn`t exist
         """
-        return super().get(key, default)
+        pass
 
     def pop(self, key: str) -> Any:
         """Remove a key-value pair from the database
@@ -108,8 +101,8 @@ class LightDB(dict):
         Returns:
             ``Any``: The removed key-value pair
         """
-        return super().pop(key)
+        pass
 
     def reset(self) -> None:
         """Reset the database"""
-        return self.clear()
+        pass

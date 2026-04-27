@@ -36,13 +36,7 @@ class Query:
         Returns:
             ``Query``: The updated query object
         """
-        self.conditions.extend(conditions)
-
-        for field_name, value in filters.items():
-            field = getattr(self.model, field_name)
-            self.conditions.append(Condition(field, "==", value))
-
-        return self
+        pass
 
     def execute(self) -> List["MODEL"]:
         """Execute the query and return the filtered results
@@ -50,9 +44,7 @@ class Query:
         Returns:
             ```List[Model]```: The filtered results of the query
         """
-        models = self.model.all()
-        filtered_results = [model for model in models if self.evaluate_conditions(model)]
-        return filtered_results
+        pass
 
     def evaluate_conditions(self, model: "MODEL") -> bool:
         """Evaluate the conditions for a given model
@@ -63,7 +55,7 @@ class Query:
         Returns:
             ``bool``: True if all conditions are met, False otherwise
         """
-        return all(condition.evaluate(model) for condition in self.conditions)
+        pass
 
 
 class Condition:
@@ -98,13 +90,4 @@ class Condition:
         Returns:
             ``bool``: True if the condition is met, False otherwise
         """
-        operators_map = {
-            "==": operator.eq,
-            "!=": operator.ne,
-            "<": operator.lt,
-            "<=": operator.le,
-            ">": operator.gt,
-            ">=": operator.ge
-        }
-        value = getattr(model, self.field.name)
-        return operators_map[self.op](value, self.value)
+        pass
